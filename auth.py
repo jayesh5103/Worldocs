@@ -1,4 +1,5 @@
 import os
+import secrets
 import jwt
 from datetime import datetime, timedelta
 import bcrypt
@@ -8,7 +9,7 @@ from sqlalchemy.orm import Session
 from database import get_db
 from models import User
 
-SECRET_KEY = os.environ.get("SECRET_KEY", "d7bbad0708ee9213cb68d2b832de7ae47813522289d94acc1cce03400a2b8742")
+SECRET_KEY = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 2   # 2 hours hard cap (frontend idle-timeout: 30 min)
 
